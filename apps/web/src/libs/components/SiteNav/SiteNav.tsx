@@ -45,7 +45,7 @@ export default function SiteNav({
     <header className={styles.header}>
       <nav className={styles.bar} aria-label="Primary">
         <a href="#home" className={styles.brand} onClick={handleNav}>
-          <span className={styles.mark}>A</span>
+          <span className={styles.mark}>AA</span>
           <span className={styles.brandText}>
             leo<span className={styles.brandDot}>.dev</span>
           </span>

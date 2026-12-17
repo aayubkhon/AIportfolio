@@ -1,0 +1,24 @@
+@use '../variables' as v;
+
+.text {
+  margin: 0;
+}
+
+.word,
+.lit {
+  transition: opacity 0.35s ease, filter 0.35s ease, color 0.35s ease;
+}
+
+.word {
+  opacity: 0.18;
+  filter: blur(2px);
+}
+
+.lit {
+  opacity: 1;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word { opacity: 1; filter: none; }
+}

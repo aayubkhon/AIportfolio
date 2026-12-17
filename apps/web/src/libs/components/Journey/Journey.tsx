@@ -9,40 +9,38 @@ interface Props {
   t: SectionCopy
 }
 
+// A ledger rather than a timeline: period · role · what I did, one row each.
 export default function Journey({ experience, t }: Props) {
   return (
     <>
       <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
-      <div className={styles.timeline}>
+      <ol className={styles.list}>
         {experience.map((item, i) => (
           <Reveal
             key={item.id}
+            as="li"
             className={styles.row}
             visibleClassName={styles.rowIn}
-            delay={i * 90}
+            delay={i * 70}
           >
-            <div className={styles.marker} aria-hidden="true">
-              <span className={styles.dot} />
+            <span className={styles.period}>{item.period}</span>
+
+            <div className={styles.main}>
+              <h3>{item.role}</h3>
+              <p className={styles.company}>
+                {item.company} <span className={styles.sep}>/</span> {item.location}
+              </p>
             </div>
 
-            <div className={styles.card}>
-              <div className={styles.top}>
-                <h3>{item.role}</h3>
-                <span className={styles.period}>{item.period}</span>
-              </div>
-              <p className={styles.company}>
-                {item.company} <span className={styles.sep}>·</span> {item.location}
-              </p>
-              <ul className={styles.bullets}>
-                {item.bullets.map((b, j) => (
-                  <li key={j}>{b}</li>
-                ))}
-              </ul>
-            </div>
+            <ul className={styles.bullets}>
+              {item.bullets.map((b, j) => (
+                <li key={j}>{b}</li>
+              ))}
+            </ul>
           </Reveal>
         ))}
-      </div>
+      </ol>
     </>
   )
 }

@@ -1,0 +1,24 @@
+.spotlight {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 106, 61, 0.14),
+      rgba(255, 179, 71, 0.05) 40%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  @media (hover: hover) {
+    &:hover::after { opacity: 1; }
+  }
+}

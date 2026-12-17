@@ -1,49 +1,78 @@
 @use '../variables' as v;
 @use '../mixins' as m;
 
-// Centred single column — the simple version that lives under the hero.
-.simple {
-  max-width: 760px;
-  margin-inline: auto;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  gap: v.$bento-gap;
 }
 
-.head {
-  text-align: center;
-  margin-bottom: 1.6rem;
-  @include m.reveal-base;
-}
 .in { /* released by Reveal */ }
 
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(1.4rem, 3.5vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: v.$text-primary;
+/* ── Info tile ── */
+.info {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  @include m.tile(v.$r-2xl);
+  @include m.reveal-base;
+}
 
-  svg { color: v.$violet-light; }
+.eyebrow {
+  @include m.eyebrow;
+
+  &::before {
+    @include m.accent-dot;
+  }
+}
+
+.title {
+  margin-top: 1.2rem;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
 .sub {
-  margin: 0.6rem auto 0;
-  max-width: 48ch;
+  margin: 1rem 0 0;
   font-size: v.$fs-md;
   color: v.$text-secondary;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  margin: auto 0 0;
+  padding: 2rem 0 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.9rem 0;
+    font-size: v.$fs-sm;
+    color: v.$text-primary;
+    border-top: 1px solid v.$border-subtle;
+  }
+}
+
+.pointIndex {
+  font-family: v.$font-mono;
+  font-size: v.$fs-2xs;
+  color: v.$accent;
 }
 
 /* ── Chat dock ── */
 .dock {
   display: flex;
   flex-direction: column;
-  height: clamp(440px, 58vh, 560px);
+  height: clamp(480px, 64vh, 600px);
   overflow: hidden;
-  @include m.glass(v.$r-2xl);
+  @include m.tile(v.$r-2xl);
   @include m.reveal-base;
   transition-delay: 0.08s;
-  box-shadow: v.$shadow-float;
 }
 
 .dockHead {
@@ -52,7 +81,6 @@
   gap: 0.8rem;
   padding: 1rem 1.2rem;
   border-bottom: 1px solid v.$border-subtle;
-  background: v.$bg-surface;
 }
 
 .avatar {
@@ -61,9 +89,8 @@
   width: 40px;
   height: 40px;
   border-radius: v.$r-md;
-  color: #fff;
-  background: v.$gradient-avatar;
-  box-shadow: 0 6px 16px -6px v.$aurora-1;
+  color: v.$on-accent;
+  background: v.$gradient-accent;
 }
 
 .dockMeta {
@@ -73,9 +100,10 @@
 
   strong {
     font-size: v.$fs-sm;
-    font-weight: 700;
+    font-weight: 600;
     color: v.$text-primary;
   }
+
   span {
     font-size: v.$fs-2xs;
     color: v.$text-muted;
@@ -86,31 +114,28 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  font-family: v.$font-mono;
   font-size: v.$fs-2xs;
-  font-weight: 600;
-  color: v.$emerald;
+  color: v.$success;
 }
 
 .statusDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: v.$emerald;
-  box-shadow: 0 0 8px v.$emerald;
+  background: v.$success;
+  box-shadow: 0 0 8px v.$success;
 }
 
-/* ── Mobile ── */
-// On phones the fixed vh height crushed the message area (only ~2 lines showed
-// and the welcome bubble got clipped). Give the dock a taller dvh-based height
-// and tighten the surrounding chrome so the conversation has room to breathe.
-@media (max-width: 620px) {
-  .head {
-    margin-bottom: 1.1rem;
-  }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .points { margin-top: 0; }
+}
 
-  .dock {
-    height: clamp(460px, 74dvh, 640px);
-  }
+// On phones a fixed vh height crushed the message area, so use dvh and
+// tighten the chrome around it.
+@media (max-width: 620px) {
+  .dock { height: clamp(460px, 74dvh, 640px); }
 
   .dockHead {
     padding: 0.8rem 1rem;

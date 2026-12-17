@@ -16,8 +16,10 @@ export default function SectionHeading({ eyebrow, title, subtitle, align = 'left
       className={`${styles.head} ${align === 'center' ? styles.center : ''}`}
       visibleClassName={styles.isVisible}
     >
-      <span className={styles.eyebrow}>{eyebrow}</span>
-      <h2 className={styles.title}>{title}</h2>
+      <div className={styles.intro}>
+        <span className={styles.eyebrow}>{eyebrow}</span>
+        <h2 className={styles.title}>{title}</h2>
+      </div>
       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
     </Reveal>
   )

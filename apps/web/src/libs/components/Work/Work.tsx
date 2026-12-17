@@ -23,7 +23,7 @@ export default function Work({ projects, t }: Props) {
             visibleClassName={styles.cellIn}
             delay={(i % 2) * 90}
           >
-            <ProjectCard project={project} featured={i === 0} />
+            <ProjectCard project={project} index={i} featured={i === 0} />
           </Reveal>
         ))}
       </div>

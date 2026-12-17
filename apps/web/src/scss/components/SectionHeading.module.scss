@@ -1,39 +1,55 @@
 @use '../variables' as v;
 @use '../mixins' as m;
 
+// Editorial split: label + title on the left, subtitle pinned to the right.
 .head {
-  max-width: 60ch;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.2rem 3rem;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(1.4rem, 3vw, 2rem);
+  border-bottom: 1px solid v.$border-subtle;
   @include m.reveal-base;
 }
 
 .center {
-  margin-inline: auto;
+  grid-template-columns: 1fr;
+  justify-items: center;
   text-align: center;
 }
 
-.headIn { /* released by Reveal */ }
+.isVisible { /* released by Reveal */ }
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 
 .eyebrow {
   @include m.eyebrow;
 
   &::before {
-    content: '';
-    width: 22px;
-    height: 1px;
-    background: v.$violet-light;
+    @include m.accent-dot;
   }
 }
 
 .title {
-  margin: 0.8rem 0 0;
-  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
 .subtitle {
-  margin: 0.9rem 0 0;
-  font-size: v.$fs-lg;
+  margin: 0;
+  max-width: 42ch;
+  font-size: v.$fs-md;
+  line-height: 1.6;
   color: v.$text-secondary;
+}
+
+@media (max-width: 760px) {
+  .head { grid-template-columns: 1fr; }
 }

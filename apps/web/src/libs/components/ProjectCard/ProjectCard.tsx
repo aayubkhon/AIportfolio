@@ -1,15 +1,17 @@
 import Image from 'next/image'
 import type { Project } from '@/libs/types/portfolio.types'
 import { ExternalIcon, GithubIcon } from '@/libs/components/Icons/Icons'
+import SpotlightCard from '@/libs/components/SpotlightCard/SpotlightCard'
 import styles from '@/scss/components/ProjectCard.module.scss'
 
 interface Props {
   project: Project
+  index: number
   // makes the first card span two columns for a bit of editorial rhythm
   featured?: boolean
 }
 
-export default function ProjectCard({ project, featured = false }: Props) {
+export default function ProjectCard({ project, index, featured = false }: Props) {
   const href = project.liveUrl
 
   const media = (
@@ -30,7 +32,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
   )
 
   return (
-    <article className={`${styles.card} ${featured ? styles.featured : ''}`}>
+    <SpotlightCard as="article" className={`${styles.card} ${featured ? styles.featured : ''}`}>
       <div className={styles.media}>
         {/* the whole thumbnail is the primary link to the live site */}
         {href ? (
@@ -50,6 +52,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
       </div>
 
       <div className={styles.body}>
+        <span className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
         <div className={styles.titleRow}>
           <h3>
             {href ? (
@@ -83,6 +86,6 @@ export default function ProjectCard({ project, featured = false }: Props) {
           ))}
         </ul>
       </div>
-    </article>
+    </SpotlightCard>
   )
 }

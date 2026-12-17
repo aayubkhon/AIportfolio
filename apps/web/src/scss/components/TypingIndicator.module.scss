@@ -13,44 +13,35 @@
 
 .avatar {
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: v.$r-full;
-  background: v.$gradient-avatar;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: v.$r-sm;
+  font-family: v.$font-mono;
   font-size: v.$fs-2xs;
-  font-weight: 700;
-  color: #fff;
+  color: v.$on-accent;
+  background: v.$gradient-accent;
 }
 
 .bubble {
   display: flex;
   align-items: center;
   gap: 5px;
-  background: v.$bot-bubble-bg;
-  border: 1px solid v.$border-subtle;
-  border-radius: v.$r-xl;
+  padding: 13px 16px;
+  border-radius: v.$r-lg;
   border-bottom-left-radius: v.$r-xs;
-  padding: 13px 18px;
-  box-shadow: v.$shadow-card;
-  backdrop-filter: blur(10px);
+  background: v.$bg-surface-elevated;
+  border: 1px solid v.$border-subtle;
 }
 
 .dot {
   width: 5px;
   height: 5px;
-  border-radius: v.$r-full;
-  background: v.$indigo;
+  border-radius: 50%;
+  background: v.$accent;
   animation: bounce 1.4s ease-in-out infinite;
 
-  &:nth-child(2) {
-    animation-delay: 0.2s;
-    background: v.$violet;
-  }
-  &:nth-child(3) {
-    animation-delay: 0.4s;
-    background: v.$cyan;
-  }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.4s; }
 }

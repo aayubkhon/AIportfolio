@@ -5,10 +5,12 @@ import { Section } from '@repo/ui'
 import type { Language } from '@/libs/types/translations'
 import { navOrder } from '@/data/portfolio'
 import { getLocalizedPortfolio, detectBrowserLanguage } from '@/data/content'
+import { SILK_COLORS } from '@/data/design'
 import { useScrollSpy } from '@/libs/hooks/useScrollSpy'
-import AuroraBackground from '@/libs/components/AuroraBackground/AuroraBackground'
 import SiteNav from '@/libs/components/SiteNav/SiteNav'
 import Hero from '@/libs/components/Hero/Hero'
+import HeroBento from '@/libs/components/HeroBento/HeroBento'
+import Silk from '@/libs/components/Silk/Silk'
 import About from '@/libs/components/About/About'
 import Skills from '@/libs/components/Skills/Skills'
 import Work from '@/libs/components/Work/Work'
@@ -33,6 +35,8 @@ export default function PortfolioScreen() {
   // Everything the sections render, already resolved to the current language.
   const data = useMemo(() => getLocalizedPortfolio(language), [language])
   const { profile } = data
+  const allSkills = useMemo(() => data.skillGroups.flatMap((g) => g.skills), [data.skillGroups])
+  const silkColor = SILK_COLORS[theme]
 
   // Reflect the theme on the root element so the CSS variables switch.
   useEffect(() => {
@@ -105,8 +109,6 @@ export default function PortfolioScreen() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <AuroraBackground />
-
       <SiteNav
         items={data.navItems}
         activeId={activeId}
@@ -118,8 +120,22 @@ export default function PortfolioScreen() {
 
       <main className={styles.page}>
         <Section id="home" className={styles.hero} ariaLabel="Introduction">
+          <div className={styles.heroSilk} aria-hidden="true">
+            <Silk color={silkColor} />
+          </div>
           <div className={styles.container}>
             <Hero profile={profile} t={data.sections.hero} />
+            <HeroBento
+              profile={profile}
+              stats={data.stats}
+              socials={data.socials}
+              skills={allSkills}
+              t={{
+                availability: data.sections.hero.availability,
+                askAI: data.sections.hero.askAI,
+                askAISub: data.sections.assistant.subtitle,
+              }}
+            />
           </div>
         </Section>
 
@@ -137,7 +153,7 @@ export default function PortfolioScreen() {
 
         <Section id="about" className={styles.section} ariaLabel="About">
           <div className={styles.container}>
-            <About stats={data.stats} t={data.sections.about} />
+            <About t={data.sections.about} />
           </div>
         </Section>
 
@@ -161,7 +177,12 @@ export default function PortfolioScreen() {
 
         <Section id="contact" className={styles.section} ariaLabel="Contact">
           <div className={styles.container}>
-            <Contact profile={profile} socials={data.socials} t={data.sections.contact} />
+            <Contact
+              profile={profile}
+              socials={data.socials}
+              silkColor={silkColor}
+              t={data.sections.contact}
+            />
           </div>
         </Section>
       </main>

@@ -1,4 +1,5 @@
-import type { SVGProps } from 'react'
+import type { JSX, SVGProps } from 'react'
+import type { SocialIcon } from '@/libs/types/portfolio.types'
 
 // One small icon set shared across the site. All icons inherit currentColor and
 // a 1.7 stroke so they sit consistently next to text.
@@ -77,3 +78,13 @@ export const PhoneIcon = (p: IconProps) => (
 export const LinkedinIcon = (p: IconProps) => (
   <svg {...base(p)}><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4" /></svg>
 )
+
+// Social id → glyph, shared by the hero bento and the contact section.
+export const SOCIAL_ICONS: Record<SocialIcon, (p: IconProps) => JSX.Element> = {
+  email: EmailIcon,
+  github: GithubIcon,
+  telegram: TelegramIcon,
+  kakao: KakaoIcon,
+  phone: PhoneIcon,
+  linkedin: LinkedinIcon,
+}

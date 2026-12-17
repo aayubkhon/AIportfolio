@@ -1,0 +1,46 @@
+@use '../variables' as v;
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(-0.3em);
+}
+
+.in .word {
+  animation: blurIn 0.9s v.$ease-out forwards;
+
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.14}s;
+    }
+  }
+}
+
+@keyframes blurIn {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(-0.3em);
+  }
+  55% {
+    opacity: 0.6;
+    filter: blur(4px);
+    transform: translateY(0.06em);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .in .word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
+}

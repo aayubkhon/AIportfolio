@@ -9,19 +9,24 @@
   z-index: 50;
   display: flex;
   justify-content: center;
-  padding: 0.9rem v.$gutter;
+  padding: 0.75rem v.$gutter;
+  pointer-events: none;
 }
 
 .bar {
-  @include m.glass(v.$r-full);
+  position: relative;
   width: 100%;
   max-width: v.$page-max-w;
   height: v.$nav-h;
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0 0.5rem 0 1.1rem;
-  box-shadow: v.$shadow-float;
+  padding: 0 0.45rem 0 0.6rem;
+  pointer-events: auto;
+  @include m.tile(v.$r-full);
+  background: v.$bg-surface;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
 /* ── Brand ── */
@@ -29,48 +34,45 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  text-decoration: none;
-  color: v.$text-primary;
   flex-shrink: 0;
+  color: v.$text-primary;
+  text-decoration: none;
 }
 
 .mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: v.$r-md;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 800;
-  color: #fff;
-  background: v.$gradient-avatar;
-  box-shadow: 0 6px 16px -4px v.$aurora-1;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: v.$font-mono;
+  font-size: v.$fs-sm;
+  font-weight: 500;
+  color: v.$on-accent;
+  background: v.$gradient-accent;
 }
 
 .brandText {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: v.$fs-md;
-  letter-spacing: -0.02em;
+  font-family: v.$font-mono;
+  font-size: v.$fs-sm;
+  font-weight: 500;
 }
-.brandDot { color: v.$violet-light; }
+.brandDot { color: v.$accent; }
 
 /* ── Links ── */
 .links {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.1rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 
   a {
-    position: relative;
     display: inline-block;
     padding: 0.5rem 0.85rem;
     border-radius: v.$r-full;
     font-size: v.$fs-sm;
-    font-weight: 500;
     color: v.$text-secondary;
     text-decoration: none;
     transition: color v.$dur-normal, background v.$dur-normal;
@@ -79,21 +81,10 @@
   }
 
   .active {
-    color: v.$text-primary;
-    background: v.$bg-surface-hover;
+    color: v.$invert-text;
+    background: v.$invert-bg;
 
-    &::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      bottom: 2px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      background: v.$violet-light;
-      box-shadow: 0 0 8px v.$violet-light;
-    }
+    &:hover { color: v.$invert-text; }
   }
 }
 
@@ -101,7 +92,7 @@
 .controls {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex-shrink: 0;
 }
 
@@ -117,13 +108,13 @@
 
 .langBtn,
 .langActive {
-  min-width: 30px;
-  padding: 0.28rem 0.4rem;
+  min-width: 32px;
+  padding: 0.3rem 0.45rem;
   border: none;
   border-radius: v.$r-full;
+  font-family: v.$font-mono;
   font-size: v.$fs-2xs;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 500;
   cursor: pointer;
   background: transparent;
   color: v.$text-muted;
@@ -133,53 +124,54 @@
 }
 
 .langActive {
-  color: #fff;
-  background: v.$gradient-user-bubble;
+  color: v.$on-accent;
+  background: v.$accent;
+
+  &:hover { color: v.$on-accent; }
 }
 
 .iconBtn {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: 1px solid v.$border-subtle;
   background: v.$input-bg;
   color: v.$text-secondary;
   cursor: pointer;
-  transition: color v.$dur-fast, border-color v.$dur-fast, transform v.$dur-fast;
+  transition: color v.$dur-fast, border-color v.$dur-fast, transform v.$dur-normal v.$ease-out;
 
   &:hover {
     color: v.$text-primary;
-    border-color: v.$border-focus;
-    transform: translateY(-1px);
+    border-color: v.$border-strong;
+    transform: rotate(15deg);
   }
 }
 
 .menuBtn { display: none; }
 
 /* ── Mobile ── */
-@media (max-width: 860px) {
-  .bar { padding-right: 0.7rem; }
-
+@media (max-width: 900px) {
   .links {
     position: absolute;
-    top: calc(100% + 0.6rem);
+    top: calc(100% + 0.5rem);
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: stretch;
     gap: 0.15rem;
     margin: 0;
-    padding: 0.6rem;
-    @include m.glass(v.$r-xl);
+    padding: 0.5rem;
+    @include m.tile(v.$r-xl);
+    background: v.$bg-surface-elevated;
     box-shadow: v.$shadow-float;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-8px);
     pointer-events: none;
-    transition: opacity v.$dur-normal, transform v.$dur-normal;
+    transition: opacity v.$dur-normal, transform v.$dur-normal v.$ease-out;
 
-    a { padding: 0.7rem 0.9rem; }
+    a { padding: 0.75rem 1rem; }
   }
 
   .linksOpen {
@@ -189,6 +181,8 @@
   }
 
   .menuBtn { display: grid; }
+
+  .controls { margin-left: auto; }
 }
 
 @media (max-width: 520px) {

@@ -1,0 +1,27 @@
+@use '../variables' as v;
+
+.stage {
+  perspective: 900px;
+}
+
+.card {
+  height: 100%;
+  transform:
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    scale(var(--tilt-scale, 1));
+  transform-style: preserve-3d;
+  transition: transform 0.6s v.$ease-out;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .stage:hover .card {
+    --tilt-scale: 1.03;
+    transition-duration: 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transform: none; }
+}

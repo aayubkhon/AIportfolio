@@ -2,98 +2,115 @@
 @use '../mixins' as m;
 
 .cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
-  @include m.glass(v.$r-2xl);
-  @include m.reveal-base;
-  box-shadow: v.$shadow-float;
-  overflow: hidden;
   position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -60%;
-    left: 50%;
-    width: 70%;
-    height: 120%;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse, v.$aurora-1, transparent 70%);
-    opacity: 0.4;
-    pointer-events: none;
-  }
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.2rem, 6vw, 5rem) clamp(1.3rem, 5vw, 4rem) clamp(1.3rem, 3vw, 2rem);
+  border-radius: v.$r-2xl;
+  border: 1px solid v.$border-subtle;
+  background: v.$bg-body;
+  @include m.reveal-base;
 }
 .in { /* released by Reveal */ }
 
+// silk runs behind, then a scrim keeps the copy readable
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.45;
+
+  :global([data-theme='dark']) & {
+    opacity: 0.85;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, v.$bg-body 92%);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .eyebrow {
   @include m.eyebrow;
-  position: relative;
+  color: v.$text-secondary;
+
+  &::before {
+    @include m.accent-dot;
+  }
 }
 
 .title {
-  margin: 1rem 0 0;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  margin-top: 1.1rem;
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 9vw, 7rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
 }
 
 .lead {
-  margin: 1rem auto 0;
-  max-width: 48ch;
-  font-size: v.$fs-lg;
+  margin: 1.4rem 0 2.2rem;
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   color: v.$text-secondary;
 }
 
 .mailBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-top: 2rem;
-  padding: 0.9rem 1.6rem;
+  gap: 0.7rem;
+  padding: 1rem 1.6rem;
   border-radius: v.$r-full;
-  font-size: v.$fs-md;
-  font-weight: 600;
-  color: #fff;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  font-weight: 500;
+  color: v.$invert-text;
+  background: v.$invert-bg;
   text-decoration: none;
-  background: v.$gradient-user-bubble;
-  box-shadow: 0 14px 30px -12px v.$aurora-1;
-  transition: transform v.$dur-normal v.$ease-out, box-shadow v.$dur-normal;
+  word-break: break-all;
+  transition: transform v.$dur-normal v.$ease-out;
+
+  svg {
+    flex-shrink: 0;
+    transition: transform v.$dur-normal v.$ease-out;
+  }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 20px 44px -14px v.$aurora-1;
+    transform: scale(1.03);
+    svg { transform: translateX(4px); }
   }
 }
 
 .links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
-  width: 100%;
-  max-width: 640px;
-  margin: 2.6rem 0 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: v.$bento-gap;
+  margin: clamp(3rem, 8vw, 5rem) 0 0;
   padding: 0;
   list-style: none;
 
   a {
     display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.9rem 1rem;
-    border-radius: v.$r-lg;
+    flex-direction: column;
+    gap: 1.6rem;
+    height: 100%;
+    padding: 1rem;
     text-decoration: none;
-    text-align: left;
-    background: v.$input-bg;
-    border: 1px solid v.$border-subtle;
-    transition: border-color v.$dur-normal, transform v.$dur-normal, background v.$dur-normal;
+    @include m.tile(v.$r-lg);
+    transition: border-color v.$dur-normal, transform v.$dur-normal v.$ease-out;
 
     &:hover {
       border-color: v.$border-focus;
-      transform: translateY(-2px);
-      background: v.$bg-surface-hover;
+      transform: translateY(-3px);
+
+      .linkIcon { color: v.$accent; }
     }
   }
 }
@@ -101,25 +118,29 @@
 .linkIcon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
   border-radius: v.$r-sm;
-  color: v.$violet-light;
-  background: v.$bg-surface;
+  color: v.$text-secondary;
+  background: v.$input-bg;
   border: 1px solid v.$border-subtle;
+  transition: color v.$dur-fast;
 }
 
 .linkText {
   display: flex;
   flex-direction: column;
+  gap: 0.15rem;
   min-width: 0;
 
   strong {
     font-size: v.$fs-sm;
+    font-weight: 600;
     color: v.$text-primary;
   }
+
   em {
+    font-family: v.$font-mono;
     font-size: v.$fs-2xs;
     font-style: normal;
     color: v.$text-muted;
@@ -135,17 +156,18 @@
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-top: clamp(2.5rem, 6vw, 4rem);
-  padding-top: 1.6rem;
-  border-top: 1px solid v.$border-subtle;
-  font-size: v.$fs-xs;
+  margin-top: 2rem;
+  font-family: v.$font-mono;
+  font-size: v.$fs-2xs;
   color: v.$text-muted;
 }
+
 .built { opacity: 0.85; }
 
-@media (max-width: 620px) {
-  .links { grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) {
+  .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 400px) {
-  .links { grid-template-columns: 1fr; }
+
+@media (max-width: 560px) {
+  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

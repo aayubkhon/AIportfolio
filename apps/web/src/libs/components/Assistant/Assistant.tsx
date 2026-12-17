@@ -17,7 +17,7 @@ interface Props {
   t: SectionCopy & { points: string[]; hintPrefix: string }
 }
 
-// Sits right under the hero: a single, centred chat dock — deliberately simple.
+// Two bento tiles: what the assistant is on the left, the live chat on the right.
 export default function Assistant({ language, messages, loading, onSend, t }: Props) {
   const chat = translations[language]
   // Welcome line is derived from the language (memoised for a stable identity).
@@ -28,12 +28,20 @@ export default function Assistant({ language, messages, loading, onSend, t }: Pr
   const showSuggestions = messages.length === 0
 
   return (
-    <div className={styles.simple}>
-      <Reveal className={styles.head} visibleClassName={styles.in}>
-        <span className={styles.kicker}>
-          <SparkleIcon width={16} height={16} /> {t.title}
-        </span>
+    <div className={styles.layout}>
+      <Reveal className={styles.info} visibleClassName={styles.in}>
+        <span className={styles.eyebrow}>{t.eyebrow}</span>
+        <h2 className={styles.title}>{t.title}</h2>
         <p className={styles.sub}>{t.subtitle}</p>
+
+        <ul className={styles.points}>
+          {t.points.map((point, i) => (
+            <li key={point}>
+              <span className={styles.pointIndex}>{String(i + 1).padStart(2, '0')}</span>
+              {point}
+            </li>
+          ))}
+        </ul>
       </Reveal>
 
       <Reveal className={styles.dock} visibleClassName={styles.in}>

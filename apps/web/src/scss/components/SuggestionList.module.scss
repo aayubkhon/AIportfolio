@@ -2,7 +2,7 @@
 
 .container {
   flex-shrink: 0;
-  padding: 0 20px 12px;
+  padding: 0 16px 12px;
 }
 
 .inner {
@@ -10,43 +10,28 @@
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .chip {
-  border: 1px solid v.$border-subtle;
-  background: v.$bg-surface-elevated;
-  color: v.$text-secondary;
-  font-size: v.$fs-xs;
-  font-weight: 600;
-  padding: 8px 14px;
+  padding: 7px 13px;
   border-radius: v.$r-full;
-  cursor: pointer;
-  transition: all v.$dur-normal v.$ease-out;
+  font: inherit;
+  font-size: v.$fs-xs;
   white-space: nowrap;
-  box-shadow: v.$shadow-card;
+  color: v.$text-secondary;
+  background: v.$input-bg;
+  border: 1px solid v.$border-subtle;
+  cursor: pointer;
+  transition: color v.$dur-fast, border-color v.$dur-fast, transform v.$dur-normal v.$ease-out;
 
   &:hover {
-    background: var(--bg-surface-hover);
-    border-color: v.$violet;
-    color: var(--text-primary);
-    transform: translateY(-2.5px);
-    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    color: v.$text-primary;
+    border-color: v.$border-focus;
+    transform: translateY(-2px);
   }
-
-  &:active { transform: translateY(-0.5px); }
 }
 
 @media (max-width: 620px) {
-  .container {
-    padding: 0 14px 10px;
-  }
-
-  .inner {
-    gap: 6px;
-  }
-
-  .chip {
-    padding: 7px 12px;
-  }
+  .container { padding: 0 12px 10px; }
 }

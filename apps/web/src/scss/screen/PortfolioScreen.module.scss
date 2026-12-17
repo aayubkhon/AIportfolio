@@ -4,15 +4,44 @@
 .page {
   position: relative;
   width: 100%;
+  overflow-x: clip;
 }
 
 .container {
   @include m.container;
 }
 
-// The hero owns its own vertical rhythm (full-height), so no extra padding.
 .hero {
-  display: block;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+// full-bleed silk behind the name, fading into the page before the bento ends
+.heroSilk {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(100vh, 980px);
+  min-height: 640px;
+  opacity: 0.55;
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+
+  // vignette so the headline always has contrast over the brighter folds
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 80% at 20% 30%, transparent 0%, v.$bg-body 95%),
+      linear-gradient(180deg, transparent 50%, v.$bg-body 100%);
+    opacity: 0.75;
+  }
+
+  :global([data-theme='dark']) & {
+    opacity: 1;
+  }
 }
 
 .section {

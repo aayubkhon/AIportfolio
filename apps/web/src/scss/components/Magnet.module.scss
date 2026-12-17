@@ -1,0 +1,26 @@
+@use '../variables' as v;
+
+// keep below the gap between sibling buttons so pull zones never overlap
+$pull-zone: 6px;
+
+.field {
+  display: inline-flex;
+  padding: $pull-zone;
+  margin: -$pull-zone;
+}
+
+.inner {
+  display: inline-flex;
+  transform: translate3d(var(--magnet-x, 0), var(--magnet-y, 0), 0);
+  // slow return on leave, snappier follow while hovering
+  transition: transform 0.5s v.$ease-out;
+  will-change: transform;
+}
+
+.field:hover .inner {
+  transition-duration: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner { transform: none; }
+}
