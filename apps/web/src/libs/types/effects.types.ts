@@ -6,3 +6,16 @@ export interface BlurSegment {
   text: string
   className?: string
 }
+
+// One glowing ember in the EmberSparks canvas.
+export interface Spark {
+  x: number
+  y: number
+  r: number
+  vy: number
+  // horizontal sway
+  phase: number
+  sway: number
+  flicker: number
+  color: string
+}

@@ -5,12 +5,12 @@ import { Section } from '@repo/ui'
 import type { Language } from '@/libs/types/translations'
 import { navOrder } from '@/data/portfolio'
 import { getLocalizedPortfolio, detectBrowserLanguage } from '@/data/content'
-import { SILK_COLORS } from '@/data/design'
 import { useScrollSpy } from '@/libs/hooks/useScrollSpy'
 import SiteNav from '@/libs/components/SiteNav/SiteNav'
 import Hero from '@/libs/components/Hero/Hero'
-import HeroBento from '@/libs/components/HeroBento/HeroBento'
-import Silk from '@/libs/components/Silk/Silk'
+import ProfileCard from '@/libs/components/ProfileCard/ProfileCard'
+import HeroStats from '@/libs/components/HeroStats/HeroStats'
+import EmberSparks from '@/libs/components/EmberSparks/EmberSparks'
 import About from '@/libs/components/About/About'
 import Skills from '@/libs/components/Skills/Skills'
 import Work from '@/libs/components/Work/Work'
@@ -36,7 +36,6 @@ export default function PortfolioScreen() {
   const data = useMemo(() => getLocalizedPortfolio(language), [language])
   const { profile } = data
   const allSkills = useMemo(() => data.skillGroups.flatMap((g) => g.skills), [data.skillGroups])
-  const silkColor = SILK_COLORS[theme]
 
   // Reflect the theme on the root element so the CSS variables switch.
   useEffect(() => {
@@ -120,22 +119,22 @@ export default function PortfolioScreen() {
 
       <main className={styles.page}>
         <Section id="home" className={styles.hero} ariaLabel="Introduction">
-          <div className={styles.heroSilk} aria-hidden="true">
-            <Silk color={silkColor} />
+          <div className={styles.heroFx} aria-hidden="true">
+            <EmberSparks theme={theme} />
           </div>
           <div className={styles.container}>
-            <Hero profile={profile} t={data.sections.hero} />
-            <HeroBento
-              profile={profile}
-              stats={data.stats}
-              socials={data.socials}
-              skills={allSkills}
-              t={{
-                availability: data.sections.hero.availability,
-                askAI: data.sections.hero.askAI,
-                askAISub: data.sections.assistant.subtitle,
-              }}
-            />
+            <div className={styles.heroGrid}>
+              <Hero profile={profile} t={data.sections.hero} />
+              <ProfileCard
+                profile={profile}
+                socials={data.socials}
+                t={{
+                  availability: data.sections.hero.availability,
+                  askAI: data.sections.hero.askAI,
+                }}
+              />
+            </div>
+            <HeroStats stats={data.stats} skills={allSkills} />
           </div>
         </Section>
 
@@ -180,7 +179,7 @@ export default function PortfolioScreen() {
             <Contact
               profile={profile}
               socials={data.socials}
-              silkColor={silkColor}
+              theme={theme}
               t={data.sections.contact}
             />
           </div>

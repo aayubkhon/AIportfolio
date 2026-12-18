@@ -1,0 +1,57 @@
+@use '../variables' as v;
+@use '../mixins' as m;
+
+.strip {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  overflow: hidden;
+  @include m.tile(v.$r-2xl);
+  @include m.reveal-base;
+  transition-delay: 0.6s;
+}
+.in { /* released by Reveal */ }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse; // number reads first, label underneath
+  gap: 0.35rem;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem) clamp(1.1rem, 2.4vw, 1.8rem);
+
+  & + & {
+    border-left: 1px solid v.$border-subtle;
+  }
+}
+
+.value {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  @include m.gradient-text;
+  width: fit-content;
+}
+
+.label {
+  font-size: v.$fs-sm;
+  color: v.$text-muted;
+}
+
+.ticker {
+  padding-block: 1rem;
+  border-top: 1px solid v.$border-subtle;
+}
+
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .stat:nth-child(3) { border-left: none; }
+
+  .stat:nth-child(n + 3) { border-top: 1px solid v.$border-subtle; }
+}

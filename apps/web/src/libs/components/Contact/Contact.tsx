@@ -1,25 +1,25 @@
 import { Reveal } from '@repo/ui'
 import type { Profile, SocialLink } from '@/libs/types/portfolio.types'
 import { ArrowRightIcon, SOCIAL_ICONS } from '@/libs/components/Icons/Icons'
-import Silk from '@/libs/components/Silk/Silk'
+import EmberSparks from '@/libs/components/EmberSparks/EmberSparks'
 import Magnet from '@/libs/components/Magnet/Magnet'
 import styles from '@/scss/components/Contact.module.scss'
 
 interface Props {
   profile: Profile
   socials: SocialLink[]
-  silkColor: string
+  theme: 'light' | 'dark'
   t: { eyebrow: string; title: string; lead: string; footerBuilt: string }
 }
 
-export default function Contact({ profile, socials, silkColor, t }: Props) {
+export default function Contact({ profile, socials, theme, t }: Props) {
   const year = new Date().getFullYear()
 
   return (
     <>
       <Reveal className={styles.cta} visibleClassName={styles.in}>
         <div className={styles.backdrop} aria-hidden="true">
-          <Silk color={silkColor} speed={3} scale={1.2} rotation={0.4} />
+          <EmberSparks theme={theme} density={0.7} />
         </div>
 
         <div className={styles.content}>

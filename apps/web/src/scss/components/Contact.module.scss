@@ -13,22 +13,15 @@
 }
 .in { /* released by Reveal */ }
 
-// silk runs behind, then a scrim keeps the copy readable
+// embers rise out of a warm glow pooled at the bottom edge
 .backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0.45;
+  background: radial-gradient(70% 60% at 50% 115%, rgba(255, 106, 61, 0.32), transparent 70%);
 
-  :global([data-theme='dark']) & {
-    opacity: 0.85;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 0%, v.$bg-body 92%);
+  :global([data-theme='light']) & {
+    background: radial-gradient(70% 60% at 50% 115%, rgba(255, 106, 61, 0.2), transparent 70%);
   }
 }
 
